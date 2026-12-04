@@ -35,10 +35,10 @@ export async function GET(
     }
 
     const [rows] = await pool.query<PostRow[]>(
-      `SELECT p.id, p.user_id, p.category, p.title, p.content, p.file_url, p.file_name,
-              p.views, p.created_at, u.name AS author_name, u.role AS author_role
+      `SELECT p.id, p.author_id AS user_id, p.category, p.title, p.content, p.file_url, p.file_name,
+              p.view_count AS views, p.created_at, u.name AS author_name, u.role AS author_role
        FROM posts p
-       JOIN users u ON p.user_id = u.id
+       JOIN users u ON p.author_id = u.id
        WHERE p.id = ?`,
       [postId]
     );
@@ -55,7 +55,7 @@ export async function GET(
       );
     }
 
-    await pool.query('UPDATE posts SET views = views + 1 WHERE id = ?', [postId]);
+    await pool.query('UPDATE posts SET view_count = view_count + 1 WHERE id = ?', [postId]);
 
     return NextResponse.json(
       { post: { ...post, views: post.views + 1 } },
@@ -87,7 +87,7 @@ export async function PATCH(
     }
 
     const [rows] = await pool.query<RowDataPacket[]>(
-      'SELECT user_id FROM posts WHERE id = ?',
+      'SELECT author_id AS user_id FROM posts WHERE id = ?',
       [postId]
     );
 
@@ -144,7 +144,7 @@ export async function DELETE(
     }
 
     const [rows] = await pool.query<RowDataPacket[]>(
-      'SELECT user_id FROM posts WHERE id = ?',
+      'SELECT author_id AS user_id FROM posts WHERE id = ?',
       [postId]
     );
 

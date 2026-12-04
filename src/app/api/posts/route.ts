@@ -49,10 +49,11 @@ export async function GET(request: NextRequest) {
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
 
     const [rows] = await pool.query<RowDataPacket[]>(
-      `SELECT p.id, p.user_id, p.category, p.title, p.file_url, p.file_name, p.views, p.created_at,
+      `SELECT p.id, p.author_id AS user_id, p.category, p.title, p.file_url, p.file_name,
+              p.view_count AS views, p.created_at,
               u.name AS author_name, u.role AS author_role
        FROM posts p
-       JOIN users u ON p.user_id = u.id
+       JOIN users u ON p.author_id = u.id
        ${whereClause}
        ORDER BY p.created_at DESC`,
       params
@@ -62,7 +63,10 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('GET /api/posts error:', error);
     return NextResponse.json(
-      { error: '게시글 목록을 불러오는 중 오류가 발생했습니다.' },
+      {
+        error: '게시글 목록을 불러오는 중 오류가 발생했습니다.',
+        detail: error instanceof Error ? error.message : String(error),
+      },
       { status: 500 }
     );
   }
@@ -101,7 +105,7 @@ export async function POST(request: NextRequest) {
     }
 
     const [result] = await pool.query<ResultSetHeader>(
-      `INSERT INTO posts (user_id, category, title, content, file_url, file_name)
+      `INSERT INTO posts (author_id, category, title, content, file_url, file_name)
        VALUES (?, ?, ?, ?, ?, ?)`,
       [user.id, category, title, content, fileUrl, fileName]
     );
@@ -113,7 +117,10 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('POST /api/posts error:', error);
     return NextResponse.json(
-      { error: '게시글 등록 중 오류가 발생했습니다.' },
+      {
+        error: '게시글 등록 중 오류가 발생했습니다.',
+        detail: error instanceof Error ? error.message : String(error),
+      },
       { status: 500 }
     );
   }

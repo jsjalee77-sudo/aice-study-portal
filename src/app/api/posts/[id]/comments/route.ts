@@ -36,10 +36,10 @@ export async function GET(
     }
 
     const [comments] = await pool.query<RowDataPacket[]>(
-      `SELECT c.id, c.post_id, c.user_id, c.content, c.created_at,
+      `SELECT c.id, c.post_id, c.author_id AS user_id, c.content, c.created_at,
               u.name AS author_name, u.role AS author_role
        FROM comments c
-       JOIN users u ON c.user_id = u.id
+       JOIN users u ON c.author_id = u.id
        WHERE c.post_id = ?
        ORDER BY c.created_at ASC`,
       [postId]
@@ -94,7 +94,7 @@ export async function POST(
     }
 
     const [result] = await pool.query<ResultSetHeader>(
-      'INSERT INTO comments (post_id, user_id, content) VALUES (?, ?, ?)',
+      'INSERT INTO comments (post_id, author_id, content) VALUES (?, ?, ?)',
       [postId, user.id, content]
     );
 
