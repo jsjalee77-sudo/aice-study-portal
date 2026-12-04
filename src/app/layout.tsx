@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { getCurrentUser } from "@/lib/auth";
@@ -19,16 +20,21 @@ export const metadata: Metadata = {
   description: "AICE Basic & Associate 스터디 포털",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+async function NavbarWithUser() {
   const user = await getCurrentUser();
+  return <Navbar user={user} />;
+}
 
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <Navbar user={user} />
+        <Suspense fallback={null}>
+          <NavbarWithUser />
+        </Suspense>
         <main className="flex-1">{children}</main>
       </body>
     </html>
