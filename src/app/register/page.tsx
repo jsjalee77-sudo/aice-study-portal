@@ -48,7 +48,7 @@ export default function RegisterPage() {
       <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">회원가입</h1>
         <p className="mt-1 text-sm text-slate-600">
-          AICE Study Hub 스터디 포털 계정을 생성합니다.
+          AX jump Up 스터디 포털 계정을 생성합니다.
         </p>
 
         {error && (

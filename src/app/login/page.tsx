@@ -47,7 +47,7 @@ export default function LoginPage() {
       <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">로그인</h1>
         <p className="mt-1 text-sm text-slate-600">
-          AICE Study Hub 계정으로 로그인하세요.
+          AX jump Up 계정으로 로그인하세요.
         </p>
 
         {error && (

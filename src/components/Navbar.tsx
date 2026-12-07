@@ -53,7 +53,7 @@ export default function Navbar({ user }: { user: UserPayload | null }) {
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white">
               A
             </span>
-            <span>AICE Study Hub</span>
+            <span>AX jump Up</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">

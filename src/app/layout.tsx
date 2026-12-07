@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AICE Study Hub",
+  title: "AX jump Up",
   description: "AICE Basic & Associate 스터디 포털",
 };
 
