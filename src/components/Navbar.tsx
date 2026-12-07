@@ -50,7 +50,7 @@ export default function Navbar({ user }: { user: UserPayload | null }) {
             href="/"
             className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500 text-sm font-extrabold text-white shadow-sm">
               A
             </span>
             <span>AX jump Up</span>

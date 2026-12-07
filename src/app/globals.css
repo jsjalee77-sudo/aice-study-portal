@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --aice-primary: #1d4ed8;
-  --aice-primary-hover: #1e40af;
-  --aice-surface: #ffffff;
-  --aice-border: #e2e8f0;
+  --background: #f7f8f9;
+  --foreground: #1a1e27;
+  --brand-primary: #00c471;
+  --brand-primary-hover: #00ab62;
+  --brand-surface: #ffffff;
+  --brand-border: #eceef2;
 }
 
 @theme inline {
@@ -20,19 +20,24 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* AICE-style clean focus & selection */
 ::selection {
-  background-color: #dbeafe;
-  color: #1e3a8a;
+  background-color: #d1fae5;
+  color: #065f46;
 }
 
 a,
 button {
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+/* Goodoc-inspired soft elevation for cards */
+.shadow-sm {
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
 /* Subtle custom scrollbar */
@@ -42,14 +47,14 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f1f3f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #cfd5dc;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #adb5bd;
 }
